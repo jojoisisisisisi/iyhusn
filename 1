@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Husn Game</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #8bd3ff; /* same as sky color in game */
+    }
+
+    canvas {
+      display: block;
+      margin: 0 auto;
+      background: #8bd3ff;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <footer>
+    <a href="https://instagram.com/solejahusn" target="_blank">
+      follow my insta @solejahusn
+    </a>
+  </footer>
+
+  <script>
+    // Example simple endless game (flappy-style starter)
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let birdY = canvas.height / 2;
+    let gravity = 0.6;
+    let velocity = 0;
+    let jump = -10;
+    let score = 0;
+
+    document.addEventListener("keydown", () => {
+      velocity = jump;
+    });
+    document.addEventListener("touchstart", () => {
+      velocity = jump;
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Background
+      ctx.fillStyle = "#8bd3ff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Bird
+      velocity += gravity;
+      birdY += velocity;
+      ctx.fillStyle = "yellow";
+      ctx.beginPath();
+      ctx.arc(100, birdY, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Score
+      ctx.fillStyle = "black";
+      ctx.font = "20px Arial";
+      ctx.fillText("Score: " + score, 20, 40);
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
